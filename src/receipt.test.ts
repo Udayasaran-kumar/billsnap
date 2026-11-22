@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkReceipt, isValidGstin, normalizeReceipt } from './receipt.ts';
+import { checkReceipt, isValidGstin, normalizeReceipt, suggestGstinFix } from './receipt.ts';
 
 test('accepts a GSTIN with a correct checksum and rejects a changed one', () => {
   assert.equal(isValidGstin('27AAPFU0939F1ZV'), true);
@@ -72,4 +72,21 @@ test('a consistent bill raises no issues', () => {
     }),
     [],
   );
+});
+
+test('suggests the one GSTIN that fixes a misread character', () => {
+  // Gemini Nano read the 1 in 29AAKFS1234K1ZX as an I in testing.
+  assert.equal(suggestGstinFix('29AAKFSI234K1ZX'), '29AAKFS1234K1ZX');
+  assert.equal(suggestGstinFix('27AAPFUO939F1ZV'), '27AAPFU0939F1ZV');
+  assert.equal(suggestGstinFix('27AAPFU0939F1ZV'), undefined);
+  assert.equal(suggestGstinFix('nonsense'), undefined);
+});
+
+test('flags a date with a likely misread year', () => {
+  const base = { vendorName: 'HP', currency: 'INR', items: [], total: 1500, category: 'Fuel' as const };
+  const today = new Date('2026-11-22T10:00:00');
+  // Gemini Nano read 20/11/2026 as 2021-11-20 in testing.
+  assert.ok(checkReceipt({ ...base, date: '2021-11-20' }, today).some((i) => i.includes('more than a year ago')));
+  assert.ok(checkReceipt({ ...base, date: '2027-11-20' }, today).some((i) => i.includes('in the future')));
+  assert.deepEqual(checkReceipt({ ...base, date: '2026-11-20' }, today), []);
 });

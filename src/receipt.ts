@@ -93,6 +93,40 @@ export function isValidGstin(raw: string): boolean {
   return GSTIN_CHARS[(36 - (sum % 36)) % 36] === gstin[14];
 }
 
+// Characters an AI or OCR often confuses, by what the position must hold.
+const AS_DIGIT: Record<string, string> = { O: '0', D: '0', Q: '0', I: '1', L: '1', Z: '2', S: '5', B: '8', G: '6', T: '7' };
+const AS_LETTER: Record<string, string> = { '0': 'O', '1': 'I', '2': 'Z', '5': 'S', '8': 'B', '6': 'G', '7': 'T' };
+// What each of the 15 positions must be: 2 state digits, PAN (5 letters, 4 digits, 1 letter), entity, Z, checksum.
+const GSTIN_KIND = 'DDLLLLLDDDDLAZA';
+
+/**
+ * If a GSTIN fails the checksum only because of common misreads (I for 1, O for 0, S for 5 and so on),
+ * returns the single corrected GSTIN that passes. Returns undefined when no fix, or more than one, works.
+ */
+export function suggestGstinFix(raw: string): string | undefined {
+  const gstin = raw.trim().toUpperCase().replace(/\s/g, '');
+  if (gstin.length !== 15 || isValidGstin(gstin)) return undefined;
+  const options = [...gstin].map((ch, i) => {
+    const kind = GSTIN_KIND[i];
+    if (kind === 'D') return [/[0-9]/.test(ch) ? ch : AS_DIGIT[ch] ?? ch];
+    if (kind === 'L') return [/[A-Z]/.test(ch) ? ch : AS_LETTER[ch] ?? ch];
+    if (kind === 'Z') return ['Z'];
+    // Entity code and checksum can be a digit or a letter, so try both readings.
+    return [...new Set([ch, AS_DIGIT[ch], AS_LETTER[ch]].filter((c): c is string => Boolean(c)))];
+  });
+  const found = new Set<string>();
+  const walk = (i: number, acc: string) => {
+    if (found.size > 1) return;
+    if (i === 15) {
+      if (isValidGstin(acc)) found.add(acc);
+      return;
+    }
+    for (const c of options[i]!) walk(i + 1, acc + c);
+  };
+  walk(0, '');
+  return found.size === 1 ? [...found][0] : undefined;
+}
+
 const money = (value: unknown): number | undefined => {
   const n = typeof value === 'string' ? Number(value.replace(/[^0-9.-]/g, '')) : Number(value);
   return Number.isFinite(n) ? Math.round(n * 100) / 100 : undefined;
@@ -140,9 +174,16 @@ export function normalizeReceipt(value: unknown): Receipt {
 export const totalTax = (r: Receipt): number => Math.round(((r.cgst ?? 0) + (r.sgst ?? 0) + (r.igst ?? 0) + (r.cess ?? 0)) * 100) / 100;
 
 /** Plain-language problems a person should look at before saving. */
-export function checkReceipt(r: Receipt): string[] {
+export function checkReceipt(r: Receipt, today: Date = new Date()): string[] {
   const issues: string[] = [];
-  if (r.vendorGstin && !isValidGstin(r.vendorGstin)) issues.push(`GSTIN ${r.vendorGstin} fails the GST checksum. Check it against the bill.`);
+  if (r.vendorGstin && !isValidGstin(r.vendorGstin)) {
+    const fix = suggestGstinFix(r.vendorGstin);
+    issues.push(
+      fix
+        ? `GSTIN ${r.vendorGstin} fails the GST checksum. ${fix} passes: probably a misread character.`
+        : `GSTIN ${r.vendorGstin} fails the GST checksum. Check it against the bill.`,
+    );
+  }
   if (r.cgst !== undefined && r.sgst !== undefined && Math.abs(r.cgst - r.sgst) > 0.01) issues.push('CGST and SGST are usually equal. One may be misread.');
   if ((r.cgst || r.sgst) && r.igst) issues.push('A bill has either CGST + SGST or IGST, not both.');
   if (r.subtotal !== undefined) {
@@ -154,5 +195,11 @@ export function checkReceipt(r: Receipt): string[] {
     if (Math.abs(itemsSum - r.subtotal) > 1 && Math.abs(itemsSum - r.total) > 1) issues.push(`The items add up to ${itemsSum.toFixed(2)}, which matches neither the subtotal nor the total.`);
   }
   if (!r.date) issues.push('No date found. Add it so the expense lands in the right month.');
+  else {
+    // Models sometimes misread the year; a bill dated far from today is worth a second look.
+    const days = (Date.parse(`${r.date}T00:00:00`) - today.getTime()) / 86_400_000;
+    if (days > 2) issues.push(`The date ${r.date} is in the future. Check the year on the bill.`);
+    else if (days < -366) issues.push(`The date ${r.date} is more than a year ago. Check the year on the bill.`);
+  }
   return issues;
 }

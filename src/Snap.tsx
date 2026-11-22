@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { extractReceipt, imageToJpegPart, type Extraction, type Mode } from './extract.ts';
-import { CATEGORIES, checkReceipt, PAYMENT_METHODS, totalTax, type Receipt } from './receipt.ts';
+import { CATEGORIES, checkReceipt, PAYMENT_METHODS, suggestGstinFix, totalTax, type Receipt } from './receipt.ts';
 
 type Image = Awaited<ReturnType<typeof imageToJpegPart>>;
 
@@ -71,6 +71,7 @@ export function Snap({ mode, onSave }: { mode: Mode; onSave: (r: Receipt, source
     });
   const num = (value: string) => (value.trim() === '' ? undefined : Number(value));
   const issues = draft ? checkReceipt(draft) : [];
+  const gstinFix = draft?.vendorGstin ? suggestGstinFix(draft.vendorGstin) : undefined;
 
   return (
     <section className="card">
@@ -122,7 +123,10 @@ export function Snap({ mode, onSave }: { mode: Mode; onSave: (r: Receipt, source
             </details>
           )}
           {issues.length > 0 && (
-            <ul className="issues" aria-label="Please check">{issues.map((i) => <li key={i}>{i}</li>)}</ul>
+            <div className="issues" role="group" aria-label="Please check">
+              <ul>{issues.map((i) => <li key={i}>{i}</li>)}</ul>
+              {gstinFix && <button className="secondary small" onClick={() => set('vendorGstin', gstinFix)}>Use {gstinFix}</button>}
+            </div>
           )}
           <div className="actions">
             <button className="primary" onClick={save} disabled={busy !== null}>{busy === 'saving' ? 'Saving…' : 'Save expense'}</button>

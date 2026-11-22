@@ -27,6 +27,7 @@ Extract the bill in the picture as JSON that matches the schema.
 - date: the bill date as YYYY-MM-DD.
 - vendorGstin: the seller's 15-character GSTIN exactly as printed.
 - category: the best fit from ${CATEGORIES.join(', ')}.
+- Read digits carefully: a GSTIN is 2 digits, 5 letters, 4 digits, 1 letter, then 3 more characters; the year is four digits, as printed (for example 20/11/2026 is 2026-11-20).
 - If something is not on the bill, leave it out. Never invent values.`;
 
 const models = new Map<Mode, GenerativeModel>();

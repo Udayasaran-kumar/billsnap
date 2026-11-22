@@ -44,7 +44,8 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 details summary { cursor: pointer; color: var(--muted); }
 .items { list-style: none; padding: 0; margin: 8px 0 0; }
 .items li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-.issues { margin: 0; padding: 12px 12px 12px 30px; background: var(--warn-bg); color: var(--warn); border-radius: 10px; font-size: 14px; }
+.issues { padding: 12px; background: var(--warn-bg); color: var(--warn); border-radius: 10px; font-size: 14px; display: grid; gap: 8px; justify-items: start; }
+.issues ul { margin: 0; padding-left: 18px; }
 .actions { display: flex; gap: 10px; }
 .actions .primary { margin: 0; }
 .dash-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }

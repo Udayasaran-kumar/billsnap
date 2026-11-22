@@ -13,7 +13,7 @@ Where the project stands, newest entry first. Update at the end of every working
 
 ## Next up
 
-1. Finish the Gemini Nano download in the owner's Chrome, then test Private mode (on-device) with the three sample bills.
+1. Rerun the on-device test after the prompt change; try real photos of bills (owner's own) in Private mode.
 2. Test on-device extraction on the owner's Chrome (157, Prompt API reports "downloadable") with real bills; tune the prompt.
 3. Deploy to Firebase Hosting; deploy Firestore rules.
 4. Public GitHub repo with an Apache-2.0 licence (required), demo video, Devpost text.
@@ -34,6 +34,9 @@ Where the project stands, newest entry first. Update at the end of every working
 - **Tested (Smart mode, cloud fallback while Gemini Nano downloads):** three fictional sample bills in `samples/` (restaurant with CGST/SGST, B2B invoice with IGST and a comma total, fuel receipt with no GST). All fields matched the expected values; the fuel receipt left GSTIN and taxes empty instead of inventing them. Reads took 13.2 s (first), 4.2 s and 3.3 s. Saved to Firestore; dashboard showed spent 4,988.40 and GST 448.40, which match.
 - **Fixed:** "1 line items" plural.
 - **Note:** the owner pasted the classic reCAPTCHA secret key in chat; it is unused and should be deleted or rotated.
+- **Gemini Nano download stalled at 54%** with 25 GB free on a 95%-full disk. After the owner approved deleting Xcode DerivedData and unavailable simulators (free space 25 GB to 52 GB), the download restarted and finished.
+- **Tested Private mode (on-device only, Gemini Nano in Chrome 157, 8 GB Mac):** restaurant bill 84.2 s (first run, includes model load), every field right except the GSTIN (read a 1 as I), which the checksum flagged; stationery invoice 29.7 s, every field right; fuel receipt 25.7 s, every field right except the year (2021 instead of 2026), which nothing flagged.
+- **Added:** `suggestGstinFix` (position-aware misread correction, accepted only if the checksum passes) with a one-click "Use …" button, verified live; a date check for years in the future or more than a year back, verified live; a prompt line on reading digits and the year. 9/9 unit tests.
 
 ## 2026-11-17
 
