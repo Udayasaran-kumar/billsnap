@@ -8,11 +8,12 @@ Where the project stands, newest entry first. Update at the end of every working
 - **Competition:** #BuildHybridAI 2026 (Google Firebase) on Devpost, Web (Chrome) platform. Prizes: $10k / $7k / $4k overall, $3k Best Web/Chrome App.
 - **Deadline:** **Dec 1, 2026, 3:30 AM IST** (Nov 30, 2:00 PM PT). **Our target: submit by the evening of Nov 29 IST.**
 - **Stack:** Vite 8, React 19, TypeScript 7, Firebase JS SDK 13.4 (`firebase/ai` with `InferenceMode`, App Check with Fraud Defense (reCAPTCHA Enterprise), anonymous Auth, Firestore), Firebase Hosting.
-- **Git:** not initialised yet.
+- **Git:** https://github.com/Udayasaran-kumar/billsnap (private until submission; must be public with the Apache-2.0 licence to submit).
+- **Firebase:** project `billsnap-31d4e`: AI Logic on the Gemini Developer API (free), web app with Hosting, App Check with Fraud Defense (Essentials, free), Anonymous Auth, Firestore in asia-south1 with owner-only rules deployed.
 
 ## Next up
 
-1. Owner: create the Firebase project (AI Logic with the Gemini Developer API, web app, App Check reCAPTCHA Enterprise key, Anonymous Auth, Firestore), add `.env.local`, run `firebase login`.
+1. Finish the Gemini Nano download in the owner's Chrome, then test Private mode (on-device) with the three sample bills.
 2. Test on-device extraction on the owner's Chrome (157, Prompt API reports "downloadable") with real bills; tune the prompt.
 3. Deploy to Firebase Hosting; deploy Firestore rules.
 4. Public GitHub repo with an Apache-2.0 licence (required), demo video, Devpost text.
@@ -26,6 +27,13 @@ Where the project stands, newest entry first. Update at the end of every working
 - [ ] Public YouTube video under 3 minutes, English
 - [ ] Text: how Firebase AI Logic is used, features, value proposition
 - [ ] No production keys, secrets or personal data in repo, form or instructions
+
+## 2026-11-22
+
+- **Set up Firebase** (via Claude in Chrome, owner accepted the Gemini API terms): project, AI Logic, web app with Hosting, Anonymous Auth (auto clean-up off), Firestore in Mumbai. Classic reCAPTCHA is deprecated in App Check, so the app uses Fraud Defense (reCAPTCHA Enterprise) with the owner's site key on the free tier; the code uses `ReCaptchaEnterpriseProvider`. `.env.local` filled from `firebase apps:sdkconfig` without printing values. Firestore rules deployed. Local debug token registered by the owner.
+- **Tested (Smart mode, cloud fallback while Gemini Nano downloads):** three fictional sample bills in `samples/` (restaurant with CGST/SGST, B2B invoice with IGST and a comma total, fuel receipt with no GST). All fields matched the expected values; the fuel receipt left GSTIN and taxes empty instead of inventing them. Reads took 13.2 s (first), 4.2 s and 3.3 s. Saved to Firestore; dashboard showed spent 4,988.40 and GST 448.40, which match.
+- **Fixed:** "1 line items" plural.
+- **Note:** the owner pasted the classic reCAPTCHA secret key in chat; it is unused and should be deleted or rotated.
 
 ## 2026-11-17
 

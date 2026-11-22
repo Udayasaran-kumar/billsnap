@@ -117,7 +117,7 @@ export function Snap({ mode, onSave }: { mode: Mode; onSave: (r: Receipt, source
           </div>
           {draft.items.length > 0 && (
             <details>
-              <summary>{draft.items.length} line items · tax {totalTax(draft).toFixed(2)}</summary>
+              <summary>{draft.items.length} line item{draft.items.length === 1 ? '' : 's'} · tax {totalTax(draft).toFixed(2)}</summary>
               <ul className="items">{draft.items.map((it, i) => <li key={i}><span>{it.quantity ? `${it.quantity} × ` : ''}{it.description}</span><span>{it.amount.toFixed(2)}</span></li>)}</ul>
             </details>
           )}
