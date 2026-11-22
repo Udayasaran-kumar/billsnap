@@ -4,6 +4,8 @@ Snap a bill. AI on your own device turns it into a GST-ready expense.
 
 BillSnap reads a photo of a shop bill, restaurant bill or Indian GST invoice and turns it into a structured expense: vendor, GSTIN, items, CGST/SGST/IGST, total and category. It uses **Firebase AI Logic hybrid inference**: Gemini Nano runs inside Chrome on your device, and cloud Gemini takes over only when the device can't.
 
+**Try it:** https://billsnap-31d4e.web.app (Chrome 139+ on a desktop for on-device reading; any browser for Smart mode).
+
 Built for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/).
 
 ## Why hybrid

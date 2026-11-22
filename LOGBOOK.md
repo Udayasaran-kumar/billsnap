@@ -8,6 +8,7 @@ Where the project stands, newest entry first. Update at the end of every working
 - **Competition:** #BuildHybridAI 2026 (Google Firebase) on Devpost, Web (Chrome) platform. Prizes: $10k / $7k / $4k overall, $3k Best Web/Chrome App.
 - **Deadline:** **Dec 1, 2026, 3:30 AM IST** (Nov 30, 2:00 PM PT). **Our target: submit by the evening of Nov 29 IST.**
 - **Stack:** Vite 8, React 19, TypeScript 7, Firebase JS SDK 13.4 (`firebase/ai` with `InferenceMode`, App Check with Fraud Defense (reCAPTCHA Enterprise), anonymous Auth, Firestore), Firebase Hosting.
+- **Live:** https://billsnap-31d4e.web.app (Firebase Hosting). Redeploy: `npm run build && firebase deploy --only hosting`.
 - **Git:** https://github.com/Udayasaran-kumar/billsnap (private until submission; must be public with the Apache-2.0 licence to submit).
 - **Firebase:** project `billsnap-31d4e`: AI Logic on the Gemini Developer API (free), web app with Hosting, App Check with Fraud Defense (Essentials, free), Anonymous Auth, Firestore in asia-south1 with owner-only rules deployed.
 
@@ -15,7 +16,6 @@ Where the project stands, newest entry first. Update at the end of every working
 
 1. Rerun the on-device test after the prompt change; try real photos of bills (owner's own) in Private mode.
 2. Test on-device extraction on the owner's Chrome (157, Prompt API reports "downloadable") with real bills; tune the prompt.
-3. Deploy to Firebase Hosting; deploy Firestore rules.
 4. Public GitHub repo with an Apache-2.0 licence (required), demo video, Devpost text.
 
 ## Submission checklist (from the official rules, read 2026-11-17)
@@ -27,6 +27,11 @@ Where the project stands, newest entry first. Update at the end of every working
 - [ ] Public YouTube video under 3 minutes, English
 - [ ] Text: how Firebase AI Logic is used, features, value proposition
 - [ ] No production keys, secrets or personal data in repo, form or instructions
+
+## 2026-11-22 (deploy)
+
+- **Deployed** to Firebase Hosting: https://billsnap-31d4e.web.app. Checked the production build sets `DEV` false, so the App Check debug-token line never runs.
+- **Verified live in the owner's Chrome:** page loads, on-device status "ready", anonymous sign-in (accounts:lookup 200) through Fraud Defense App Check. Forced the cloud path by hiding `LanguageModel` on the page for one test: the restaurant bill read by cloud Gemini in 12.1 s with real App Check, every field correct. Test result discarded.
 
 ## 2026-11-22
 
