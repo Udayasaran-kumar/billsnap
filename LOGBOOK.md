@@ -7,7 +7,7 @@ Where the project stands, newest entry first. Update at the end of every working
 - **What:** BillSnap, a web app that reads a photo of a bill or GST invoice into a structured expense with Firebase AI Logic hybrid inference (Gemini Nano in Chrome on-device, cloud Gemini fallback), saves confirmed fields to Firestore and shows monthly spend, GST paid and a CSV export.
 - **Competition:** #BuildHybridAI 2026 (Google Firebase) on Devpost, Web (Chrome) platform. Prizes: $10k / $7k / $4k overall, $3k Best Web/Chrome App.
 - **Deadline:** **Dec 1, 2026, 3:30 AM IST** (Nov 30, 2:00 PM PT). **Our target: submit by the evening of Nov 29 IST.**
-- **Stack:** Vite 8, React 19, TypeScript 7, Firebase JS SDK 13.4 (`firebase/ai` with `InferenceMode`, App Check with reCAPTCHA v3, anonymous Auth, Firestore), Firebase Hosting.
+- **Stack:** Vite 8, React 19, TypeScript 7, Firebase JS SDK 13.4 (`firebase/ai` with `InferenceMode`, App Check with Fraud Defense (reCAPTCHA Enterprise), anonymous Auth, Firestore), Firebase Hosting.
 - **Git:** not initialised yet.
 
 ## Next up

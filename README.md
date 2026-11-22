@@ -20,7 +20,7 @@ Each result shows where it was read (`response.inferenceSource`), and the saved 
 ## How it uses Firebase
 
 - **Firebase AI Logic** (`src/extract.ts`): `getGenerativeModel` with a hybrid `mode`, one JSON schema used as `responseSchema` in the cloud and `responseConstraint` on-device, and `initializeDeviceModel()` with download progress.
-- **App Check** with reCAPTCHA v3 (debug token on localhost), required by AI Logic.
+- **App Check** with Fraud Defense, formerly reCAPTCHA Enterprise (debug token on localhost), required by AI Logic.
 - **Authentication** (anonymous) and **Cloud Firestore** for each person's private expense list; rules in `firestore.rules`.
 - **Firebase Hosting** for the live app.
 
@@ -30,7 +30,7 @@ The AI's output isn't trusted blindly: `src/receipt.ts` validates the GSTIN chec
 
 Needs Node.js 20+ and, for on-device inference, Chrome 139+ on a desktop.
 
-1. Create a Firebase project and, in the console, set up AI Logic (Gemini Developer API), a web app, App Check with reCAPTCHA v3, Anonymous sign-in and Firestore.
+1. Create a Firebase project and, in the console, set up AI Logic (Gemini Developer API), a web app, App Check with Fraud Defense (reCAPTCHA Enterprise), Anonymous sign-in and Firestore.
 2. Copy `.env.example` to `.env.local` and fill in your web app's config and site key.
 3. `npm install`, then `npm run dev`. Register the App Check debug token printed in the browser console.
 

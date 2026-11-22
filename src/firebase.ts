@@ -1,12 +1,12 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { getAI, GoogleAIBackend, type AI } from 'firebase/ai';
 import { getAuth, onAuthStateChanged, signInAnonymously, type User } from 'firebase/auth';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 
 /**
  * One Firebase app for BillSnap. App Check is required by Firebase AI Logic:
- * reCAPTCHA v3 on the hosted site, and a debug token on localhost.
+ * Fraud Defense (reCAPTCHA Enterprise) on the hosted site, and a debug token on localhost.
  */
 
 const env = import.meta.env;
@@ -31,7 +31,7 @@ export function firebase() {
     (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
   }
   initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider(env.VITE_RECAPTCHA_SITE_KEY),
+    provider: new ReCaptchaEnterpriseProvider(env.VITE_RECAPTCHA_SITE_KEY),
     isTokenAutoRefreshEnabled: true,
   });
   services = { app, ai: getAI(app, { backend: new GoogleAIBackend() }), db: getFirestore(app) };
