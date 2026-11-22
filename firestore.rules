@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each signed-in browser can read and write only its own expenses.
+    match /users/{uid}/expenses/{expenseId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.total is number
+        && request.resource.data.vendorName is string
+        && request.resource.data.vendorName.size() <= 200;
+    }
+  }
+}
