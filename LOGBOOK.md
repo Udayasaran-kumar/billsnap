@@ -16,7 +16,7 @@ Where the project stands, newest entry first. Update at the end of every working
 
 1. Rerun the on-device test after the prompt change; try real photos of bills (owner's own) in Private mode.
 2. Test on-device extraction on the owner's Chrome (157, Prompt API reports "downloadable") with real bills; tune the prompt.
-4. Public GitHub repo with an Apache-2.0 licence (required), demo video, Devpost text.
+3. Public GitHub repo with an Apache-2.0 licence (required), demo video, Devpost text.
 
 ## Submission checklist (from the official rules, read 2026-11-17)
 
@@ -27,6 +27,13 @@ Where the project stands, newest entry first. Update at the end of every working
 - [ ] Public YouTube video under 3 minutes, English
 - [ ] Text: how Firebase AI Logic is used, features, value proposition
 - [ ] No production keys, secrets or personal data in repo, form or instructions
+
+## 2026-11-25 (submission prep)
+
+- **Final checkup:** 9/9 tests and the production build pass; no keys in tracked files or git history; live site returns 200 (unknown paths such as `/.env.local` return the app page, not a file). Repo still private with the Apache-2.0 licence detected.
+- **Rules re-read** (official rules page, 2026-11-25): no change from Nov 17. Judging Dec 10–16, winners about Dec 21. Multi-platform is "preferred", not required. Must disclose AI coding tools and say what was built in the period (done in SUBMISSION.md).
+- **Wrote:** `SUBMISSION.md` (every Devpost field, judge testing steps) and `VIDEO.md` (2:45 script mapped to the four criteria). UI labels quoted in both were checked against the source.
+- **Left:** owner records the video (target Fri Nov 27), repo made public on the owner's go-ahead, gallery stills, submit by the evening of Nov 29 IST.
 
 ## 2026-11-22 (deploy)
 
