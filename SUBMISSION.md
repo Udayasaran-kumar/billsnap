@@ -74,7 +74,7 @@ Every result says where it was read, **"Read on your device in 27s. The photo ne
 
 ## Accomplishments that we're proud of
 - In Private mode the bill photo never leaves the laptop, and the app still extracts a full GST invoice, including the line items and the tax split.
-- On our test invoices, on-device reads took about 26 to 30 seconds after warm-up on an 8 GB laptop, with no network and no cost per bill. Cloud reads took 3 to 13 seconds.
+- On our test invoices, on-device reads took about 23 to 30 seconds after warm-up on an 8 GB laptop, with no network and no cost per bill. Cloud reads took 3 to 13 seconds.
 - Every on-device misread we saw was caught by plain-code checks before it could be saved.
 
 ## What we learned
@@ -106,7 +106,13 @@ https://github.com/Udayasaran-kumar/billsnap
 
 **Video demo link:** **YOU:** the YouTube link (Public), once uploaded. See VIDEO.md.
 
-**Image gallery** (3:2, at least 6 images, captions on each): see `submission-images/` once captured.
+**Image gallery** (upload in this order from `submission-images/`, captured 2026-11-28 on the live site, all reads on-device in Chrome):
+
+1. `1-private-mode-ready.jpg`: "Gemini Nano is ready: in Private mode the bill never leaves the device."
+2. `2-read-on-device-23s.jpg`: "A restaurant bill read on-device in 23 seconds: vendor, GSTIN, date, CGST/SGST and total."
+3. `3-gstin-checksum-catches-misread.jpg`: "Gemini Nano dropped a GSTIN character; BillSnap's checksum caught it before saving."
+4. `4-totals-and-date-checks.jpg`: "Plain-code checks catch a wrong subtotal and a missing date on a fuel receipt."
+5. `5-gst-dashboard.jpg`: "Monthly spend, GST paid and categories, each bill labelled with where it was read." 
 
 ---
 
