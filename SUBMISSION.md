@@ -16,7 +16,7 @@ Form: https://firebasehybridaihackathon.devpost.com/ → "Enter a submission".
 BillSnap
 ```
 
-**Elevator pitch** (200 max, this is 172)
+**Elevator pitch** (200 max, this is 184)
 
 ```
 Snap a bill and Gemini Nano on your own device turns it into a GST-ready expense. Private by default, no cost per bill, checked by plain code, with cloud Gemini only when you allow it.
