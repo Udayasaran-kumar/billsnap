@@ -13,7 +13,8 @@ Devpost's advice that this follows: get the app on screen by 0:10, say what it i
 - **Warm up Gemini Nano:** read one sample bill in Private mode, then delete it. The first read after loading takes about 80 seconds, later ones about 30. Cut the waiting in editing, but keep the on-screen time counter visible so it stays honest.
 - Have the three sample PNGs from `samples/` ready in Finder. Optionally use a real bill photo with personal details covered.
 - Turn on Do Not Disturb. Record with QuickTime (File → New Screen Recording) and the built-in mic, or a headset mic for clearer voice.
-- **Cloud shot:** a second Chrome profile, a phone, or a browser without Gemini Nano, set to Smart mode.
+- **Cloud shot:** open the live site in **Safari** (it has no Gemini Nano) and choose Smart mode. The result line then says "Read by Gemini in the cloud". Devpost's Nov 27 email asks to make the on-device/cloud handoff easy to see, so keep that line on screen for 2 seconds.
+- **Your Chrome already has 3 saved bills** (₹4,988.40 spent, ₹448.40 GST, all read on-device on Nov 28), so the dashboard shot is ready. Delete one first if you want to show saving it live.
 
 ## Script (say it naturally; times are targets)
 
