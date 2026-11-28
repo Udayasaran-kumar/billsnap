@@ -16,10 +16,10 @@ Form: https://firebasehybridaihackathon.devpost.com/ → "Enter a submission".
 BillSnap
 ```
 
-**Elevator pitch** (200 max, this is 170)
+**Elevator pitch** (200 max, this is 172)
 
 ```
-Snap a bill and Gemini Nano on your own device turns it into a GST-ready expense. Private by default, offline-friendly, free per bill, with cloud Gemini only when you allow it.
+Snap a bill and Gemini Nano on your own device turns it into a GST-ready expense. Private by default, no cost per bill, checked by plain code, with cloud Gemini only when you allow it.
 ```
 
 ---
@@ -54,7 +54,7 @@ BillSnap turns a photo of a bill or GST invoice into a checked, structured expen
 | **Private** | `InferenceMode.ONLY_ON_DEVICE` | Never leaves the device |
 | **Smart** | `InferenceMode.PREFER_ON_DEVICE` | On-device first; cloud Gemini only if the device can't |
 
-Every result says where it was read, **"Read on your device in 27s. The photo never left this browser."** or **"Read by Gemini in the cloud…"**, from `response.inferenceSource`, and the saved list remembers it. Photos are never stored, only the fields you confirm.
+Every result says where it was read, **"Read on your device in 23.2s. The photo never left this browser."** or **"Read by Gemini in the cloud…"**, from `response.inferenceSource`, and the saved list remembers it. Photos are never stored, only the fields you confirm.
 
 ## How we built it
 - **Firebase AI Logic hybrid inference** (`firebase/ai`, SDK 13.4) is the only AI path. `getGenerativeModel` gets a hybrid `mode`, `inCloudParams` (Gemini 3.5 Flash-Lite) and `onDeviceParams` (Gemini Nano with image input).
@@ -67,7 +67,7 @@ Every result says where it was read, **"Read on your device in 27s. The photo ne
 - **Deterministic checks around a probabilistic model.** GSTIN checksum (mod 36), a position-aware misread fixer that accepts a fix only if exactly one candidate passes the checksum, tax and total arithmetic, and date sanity checks, all unit tested.
 
 ## Challenges we ran into
-- **Small on-device models misread digits.** In our tests Gemini Nano read every amount correctly but once read a `1` as `I` in a GSTIN and once read 2026 as 2021. Instead of hiding that, we caught it: the checksum flags the GSTIN and proposes the fix, and the date check asks you to confirm the year.
+- **Small on-device models misread things.** Across our on-device test runs Gemini Nano read a `1` as `I` in one GSTIN and dropped the last character of another, read 2026 as 2021 once, missed a date on a fuel receipt, and took the price per litre as the subtotal. Instead of hiding that, we catch it: the GSTIN checksum flags the bad number (and offers a one-click fix when exactly one correction passes), the arithmetic check shows that subtotal plus tax doesn't match the total, and the date check asks you to add or confirm the date.
 - **Keeping both models' output identical** needed one schema used as both cloud `responseSchema` and on-device `responseConstraint`.
 - **First-run cost.** Gemini Nano is a one-time download, and the first read after loading is slower. The UI explains this and shows progress, and Smart mode keeps the app useful meanwhile.
 - **App Check moved to Fraud Defense** during the hackathon, so we set up reCAPTCHA Enterprise keys instead of classic reCAPTCHA.
@@ -75,7 +75,7 @@ Every result says where it was read, **"Read on your device in 27s. The photo ne
 ## Accomplishments that we're proud of
 - In Private mode the bill photo never leaves the laptop, and the app still extracts a full GST invoice, including the line items and the tax split.
 - On our test invoices, on-device reads took about 23 to 30 seconds after warm-up on an 8 GB laptop, with no network and no cost per bill. Cloud reads took 3 to 13 seconds.
-- Every on-device misread we saw was caught by plain-code checks before it could be saved.
+- Every misread we saw in a GSTIN, an amount or a date was flagged by plain-code checks before saving. (One vendor-name slip, "SpIce" for "Spice", has no checksum, which is why every field is shown for review.)
 
 ## What we learned
 - Hybrid isn't only a fallback switch; it's a product decision. Letting people choose Private or Smart, and showing where each bill was read, builds trust.
@@ -149,7 +149,7 @@ New project, started on November 17, 2026, during the submission period. All cod
 2. On-device: if the card offers "Download on-device AI", click it (one time; Chrome downloads Gemini Nano). When it shows "On-device ready", choose Private mode.
 3. Upload a bill photo. Sample bills: https://github.com/Udayasaran-kumar/billsnap/tree/main/samples (bill-restaurant.png, bill-stationery.png, bill-fuel.png). The first on-device read after loading can take about a minute; later ones take about 30 seconds.
 4. The result says "Read on your device in …s. The photo never left this browser." Check the fields and any warnings (try the GSTIN fix button if it appears), then click Save expense.
-5. Cloud fallback: choose Smart mode in a browser without Gemini Nano (for example a phone, or Chrome without the model). The bill is read by cloud Gemini in a few seconds and the result says "Read by Gemini in the cloud".
+5. Cloud fallback: open the same link in a browser without Gemini Nano (Safari, a phone, or Chrome without the model) and choose Smart mode. The bill is read by cloud Gemini in a few seconds and the result says "Read by Gemini in the cloud".
 6. The dashboard shows the month's spend, GST paid and categories; "Export … as CSV" downloads the list.
 ```
 
@@ -163,7 +163,7 @@ Firebase JS SDK (Apache-2.0), React and React DOM (MIT), Vite (MIT), TypeScript 
 
 ## Before you press Submit
 
-- [ ] **YOU (go-ahead):** make the GitHub repo public. The licence already shows as Apache-2.0.
+- [x] GitHub repo public with the Apache-2.0 licence in About (done Nov 28)
 - [ ] Video uploaded to YouTube as **Public**, link pasted, checked in a logged-out window
 - [ ] Gallery images uploaded with captions
 - [ ] Platform "Web (Chrome)" selected
