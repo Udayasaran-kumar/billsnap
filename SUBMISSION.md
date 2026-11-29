@@ -112,7 +112,8 @@ https://github.com/Udayasaran-kumar/billsnap
 2. `2-read-on-device-23s.jpg`: "A restaurant bill read on-device in 23 seconds: vendor, GSTIN, date, CGST/SGST and total."
 3. `3-gstin-checksum-catches-misread.jpg`: "Gemini Nano dropped a GSTIN character; BillSnap's checksum caught it before saving."
 4. `4-totals-and-date-checks.jpg`: "Plain-code checks catch a wrong subtotal and a missing date on a fuel receipt."
-5. `5-gst-dashboard.jpg`: "Monthly spend, GST paid and categories, each bill labelled with where it was read." 
+5. `5-gst-dashboard.jpg`: "Monthly spend, GST paid and categories, each bill labelled with where it was read."
+6. `6-cloud-fallback-5s.jpg`: "Smart mode on a device without Gemini Nano: the same invoice read by cloud Gemini in 5 seconds, through the same Firebase AI Logic call and schema."
 
 ---
 
